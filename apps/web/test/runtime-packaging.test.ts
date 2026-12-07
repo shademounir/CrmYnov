@@ -7,7 +7,9 @@ const runtime = dockerfile.slice(dockerfile.lastIndexOf("\nFROM "));
 
 test("Web runtime uses the pinned non-root Distroless standalone server", () => {
   assert.match(runtime, /FROM gcr\.io\/distroless\/nodejs22-debian13:nonroot@sha256:5ef534d3db0ac0c43bee379af4ae49cfbfc0ef38a46c94c52d87c68f32f34d8a AS runtime/);
-  assert.match(dockerfile, /libssl3t64=3\.5\.7-1~deb13u3 openssl-provider-legacy=3\.5\.7-1~deb13u3/);
+  assert.match(dockerfile, /libssl3t64=3\.5\.10-1~deb13u1 openssl-provider-legacy=3\.5\.10-1~deb13u1/);
+  assert.match(dockerfile, /libzstd1=1\.5\.7\+dfsg-1\+deb13u1/);
+  assert.match(dockerfile, /COPY --from=patched-openssl \/libzstd1\.status \/var\/lib\/dpkg\/status\.d\/libzstd1/);
   assert.match(runtime, /COPY --from=patched-openssl \/libssl3t64\.status \/var\/lib\/dpkg\/status\.d\/libssl3t64/);
   assert.match(runtime, /USER 65532:65532/);
   assert.match(runtime, /ENTRYPOINT \["\/nodejs\/bin\/node"\]/);
