@@ -7,6 +7,7 @@ provider "google" {
   region  = local.region
 }
 module "runtime" {
+  economic_pause                        = var.economic_pause
   source                                = "../../modules/runtime-pilot"
   environment                           = "prod"
   billing_account_id                    = var.billing_account_id

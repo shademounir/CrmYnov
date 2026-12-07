@@ -22,3 +22,10 @@ test('hold wins over either producer flag; restart alone cannot unpause a held p
   assert.match(read('../environments/dev/main.tf'), /paused\s*=\s*var\.economic_pause \|\| var\.scheduler_paused/);
   assert.match(read('../modules/runtime-pilot/main.tf'), /paused\s*=\s*var\.economic_pause \|\| var\.sheet_append_scheduler_paused/);
 });
+
+for (const environment of ['prod', 'staging']) {
+  test(`${environment} passes its explicit hold to the shared module`, () => {
+    assert.match(read(`../environments/${environment}/economic-pause.tf`), /default\s*=\s*true/);
+    assert.match(read(`../environments/${environment}/main.tf`), /economic_pause\s*=\s*var\.economic_pause/);
+  });
+}
