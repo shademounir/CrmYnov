@@ -126,7 +126,7 @@ resource "google_sql_database_instance" "postgres" {
   database_version    = "POSTGRES_17"
   deletion_protection = true
   settings {
-    activation_policy = var.economic_pause ? "NEVER" : "ALWAYS"
+    activation_policy           = var.economic_pause ? "NEVER" : "ALWAYS"
     edition                     = "ENTERPRISE"
     tier                        = "db-f1-micro"
     availability_type           = "ZONAL"

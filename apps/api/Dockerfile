@@ -25,7 +25,7 @@ RUN npm ci --omit=dev --ignore-scripts --workspace=@crm/api --workspace=@crm/sha
 FROM debian:trixie-slim@sha256:a99cfc517144bc59b1978475ec53b46ecabec7e43635402ee5b77cc54cd1b20a AS patched-openssl
 RUN apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install --yes --no-install-recommends \
-      libssl3t64=3.5.7-1~deb13u3 openssl-provider-legacy=3.5.7-1~deb13u3 \
+      libssl3t64=3.5.10-1~deb13u1 openssl-provider-legacy=3.5.10-1~deb13u1 \
       zlib1g=1:1.3.dfsg+really1.3.1-1+deb13u1 \
     && dpkg-query -s libssl3t64 > /libssl3t64.status \
     && dpkg-query -s openssl-provider-legacy > /openssl-provider-legacy.status \
