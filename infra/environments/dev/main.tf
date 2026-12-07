@@ -86,6 +86,7 @@ resource "google_sql_database_instance" "postgres" {
   database_version    = "POSTGRES_17"
   deletion_protection = true
   settings {
+    activation_policy = var.economic_pause ? "NEVER" : "ALWAYS"
     edition           = "ENTERPRISE"
     tier              = "db-f1-micro"
     availability_type = "ZONAL"
@@ -742,7 +743,7 @@ resource "google_cloud_scheduler_job" "follow_up_due" {
   description = "Runs the idempotent PostgreSQL due transition outside request CPU."
   schedule    = "* * * * *"
   time_zone   = "Etc/UTC"
-  paused      = var.scheduler_paused
+  paused      = var.economic_pause || var.scheduler_paused
   retry_config {
     retry_count          = 2
     min_backoff_duration = "10s"
