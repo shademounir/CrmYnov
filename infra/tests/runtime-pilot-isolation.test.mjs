@@ -216,7 +216,7 @@ test("Sheets reader impersonation, worker and Scheduler are least-privilege and 
   assert.match(impersonation, /runtime\["api"\]\.member/);
   assert.match(impersonation, /sheet_worker\[0\]\.member/);
   const scheduler = block(main, "google_cloud_scheduler_job", "sheet_append");
-  assert.match(scheduler, /paused\s*=\s*var\.sheet_append_scheduler_paused/);
+  assert.match(scheduler, /paused\s*=\s*var\.economic_pause \|\| var\.sheet_append_scheduler_paused/);
   assert.match(scheduler, /schedule\s*=\s*"\*\/5 \* \* \* \*"/);
   assert.match(scheduler, /sheet_scheduler\[0\]\.email/);
   assert.match(block(main, "google_cloud_run_v2_job_iam_member", "scheduler_runs_sheet_append"), /sheet_scheduler\[0\]\.member/);

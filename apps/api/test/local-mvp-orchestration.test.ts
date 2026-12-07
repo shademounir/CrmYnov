@@ -46,7 +46,9 @@ test("runtime probes cover persistence, two instances, seed replay and outbox co
   assert.match(check, /synthetic_seed_incomplete/);
   assert.match(check, /hostname !== "postgres"/);
   assert.match(dockerfile, /FROM gcr\.io\/distroless\/nodejs22-debian13:nonroot@sha256:5ef534d3db0ac0c43bee379af4ae49cfbfc0ef38a46c94c52d87c68f32f34d8a AS runtime/);
-  assert.match(dockerfile, /libssl3t64=3\.5\.7-1~deb13u3 openssl-provider-legacy=3\.5\.7-1~deb13u3/);
+  assert.match(dockerfile, /libssl3t64=3\.5\.10-1~deb13u1 libzstd1=1\.5\.7\+dfsg-1\+deb13u1\s*\\\s*openssl-provider-legacy=3\.5\.10-1~deb13u1 zlib1g=/);
+  assert.match(dockerfile, /libzstd1=1\.5\.7\+dfsg-1\+deb13u1/);
+  assert.match(dockerfile, /COPY --from=patched-openssl \/libzstd1\.status \/var\/lib\/dpkg\/status\.d\/libzstd1/);
   assert.match(dockerfile, /COPY --from=patched-openssl \/libssl3t64\.status \/var\/lib\/dpkg\/status\.d\/libssl3t64/);
   assert.match(dockerfile, /USER 65532:65532/);
   assert.match(dockerfile, /ENTRYPOINT \["\/nodejs\/bin\/node"\]/);

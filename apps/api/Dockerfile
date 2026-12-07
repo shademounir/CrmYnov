@@ -25,11 +25,12 @@ RUN npm ci --omit=dev --ignore-scripts --workspace=@crm/api --workspace=@crm/sha
 FROM debian:trixie-slim@sha256:a99cfc517144bc59b1978475ec53b46ecabec7e43635402ee5b77cc54cd1b20a AS patched-openssl
 RUN apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install --yes --no-install-recommends \
-      libssl3t64=3.5.7-1~deb13u3 openssl-provider-legacy=3.5.7-1~deb13u3 \
-      zlib1g=1:1.3.dfsg+really1.3.1-1+deb13u1 \
+      libssl3t64=3.5.10-1~deb13u1 libzstd1=1.5.7+dfsg-1+deb13u1 \
+      openssl-provider-legacy=3.5.10-1~deb13u1 zlib1g=1:1.3.dfsg+really1.3.1-1+deb13u1 \
     && dpkg-query -s libssl3t64 > /libssl3t64.status \
     && dpkg-query -s openssl-provider-legacy > /openssl-provider-legacy.status \
-    && dpkg-query -s zlib1g > /zlib1g.status
+    && dpkg-query -s zlib1g > /zlib1g.status \
+    && dpkg-query -s libzstd1 > /libzstd1.status
 
 FROM gcr.io/distroless/nodejs22-debian13:nonroot@sha256:5ef534d3db0ac0c43bee379af4ae49cfbfc0ef38a46c94c52d87c68f32f34d8a AS runtime
 ENV NODE_ENV=production
@@ -40,6 +41,8 @@ COPY --from=patched-openssl /usr/lib/x86_64-linux-gnu/ossl-modules/legacy.so /us
 COPY --from=patched-openssl /libssl3t64.status /var/lib/dpkg/status.d/libssl3t64
 COPY --from=patched-openssl /openssl-provider-legacy.status /var/lib/dpkg/status.d/openssl-provider-legacy
 COPY --from=patched-openssl /zlib1g.status /var/lib/dpkg/status.d/zlib1g
+COPY --from=patched-openssl /usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7 /usr/lib/x86_64-linux-gnu/libzstd.so.1.5.7
+COPY --from=patched-openssl /libzstd1.status /var/lib/dpkg/status.d/libzstd1
 COPY --from=runtime-dependencies --chown=65532:65532 /workspace/node_modules ./node_modules
 COPY --from=build --chown=65532:65532 /workspace/node_modules/.prisma/client ./node_modules/.prisma/client
 COPY --from=build --chown=65532:65532 /workspace/node_modules/@prisma/engines ./node_modules/@prisma/engines

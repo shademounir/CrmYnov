@@ -126,6 +126,7 @@ resource "google_sql_database_instance" "postgres" {
   database_version    = "POSTGRES_17"
   deletion_protection = true
   settings {
+    activation_policy           = var.economic_pause ? "NEVER" : "ALWAYS"
     edition                     = "ENTERPRISE"
     tier                        = "db-f1-micro"
     availability_type           = "ZONAL"
@@ -722,7 +723,7 @@ resource "google_cloud_scheduler_job" "sheet_append" {
   name      = "${local.prefix}-sheet-append"
   schedule  = "*/5 * * * *"
   time_zone = "Etc/UTC"
-  paused    = var.sheet_append_scheduler_paused
+  paused    = var.economic_pause || var.sheet_append_scheduler_paused
   http_target {
     http_method = "POST"
     uri         = "https://run.googleapis.com/v2/projects/${local.project_id}/locations/${local.region}/jobs/${google_cloud_run_v2_job.sheet_append[0].name}:run"
